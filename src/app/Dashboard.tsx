@@ -121,9 +121,10 @@ export function Dashboard() {
   }
 
   const heroAccs = accounts.filter((a) => a.includeInTotal && !a.archived);
-  const isMain = (n: string) => MAIN_ACC.test(n);
-  const anyMain = heroAccs.some((a) => isMain(a.name));
-  const mainAccs = anyMain ? heroAccs.filter((a) => isMain(a.name)) : heroAccs.slice(0, 4);
+  // Konta w obcej walucie (np. „Gotówka GBP”) nie wchodzą na widok główny – są pod „Pokaż pozostałe konta”.
+  const isMain = (a: { name: string; currency: string }) => MAIN_ACC.test(a.name) && a.currency === ctx.defaultCurrency && !/\b(gbp|eur|usd|chf)\b/i.test(a.name);
+  const anyMain = heroAccs.some(isMain);
+  const mainAccs = anyMain ? heroAccs.filter(isMain) : (heroAccs.some((a) => a.currency === ctx.defaultCurrency) ? heroAccs.filter((a) => a.currency === ctx.defaultCurrency) : heroAccs).slice(0, 4);
   const restAccs = heroAccs.filter((a) => !mainAccs.includes(a));
   const [accsOpen, setAccsOpen] = useLocalState('dashAccsOpen', false);
   const accButton = (a: (typeof heroAccs)[number]) => (

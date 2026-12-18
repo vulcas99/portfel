@@ -225,11 +225,11 @@ function Shell() {
         <button className="fab" onClick={() => setQuickAdd(true)} aria-label="Dodaj operację">
           <Icon name="plus" size={26} />
         </button>
-        <a href="#/reports" aria-current={path === 'reports' ? 'page' : undefined}>
-          <Icon name="chart" />
-          Raporty
+        <a href="#/accounts" aria-current={path === 'accounts' ? 'page' : undefined}>
+          <Icon name="bank" />
+          Rachunki
         </a>
-        <a href="#/more" aria-current={isMoreChild || path === 'accounts' || path === 'import' ? 'page' : undefined}>
+        <a href="#/more" aria-current={isMoreChild || path === 'reports' || path === 'import' ? 'page' : undefined}>
           <Icon name="menu" />
           Więcej
         </a>

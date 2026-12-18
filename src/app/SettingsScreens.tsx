@@ -28,7 +28,7 @@ import { isSyncActive } from '../sync/manager';
 /* ----------------------------- Menu „Więcej” ----------------------------- */
 
 const MENU: { path: string; label: string; icon: string; desc: string }[] = [
-  { path: 'accounts', label: 'Rachunki', icon: 'bank', desc: 'Salda, uzgadnianie, archiwum' },
+  { path: 'reports', label: 'Raporty', icon: 'chart', desc: 'Podsumowania, wykresy, eksport do Excela i PDF' },
   { path: 'import', label: 'Import z banku', icon: 'upload', desc: 'Pliki CSV, duplikaty, transfery' },
   { path: 'categories', label: 'Kategorie', icon: 'tag', desc: 'Kategorie i podkategorie' },
   { path: 'rules', label: 'Reguły', icon: 'rules', desc: 'Automatyczne przypisywanie kategorii' },
@@ -284,7 +284,7 @@ export function SettingsScreen() {
             </button>
           </div>
           <p className="muted small" style={{ marginTop: 10 }}>
-            Domowy Portfel – wersja 0.11 (skarbonki pod rachunkami, np. cele pod Erste). Dane zawsze zapisują się lokalnie na tym urządzeniu; synchronizację włączysz w Więcej → Synchronizacja.
+            Domowy Portfel – wersja 0.12 (Rachunki w dolnym pasku, waluty obce poza widokiem głównym). Dane zawsze zapisują się lokalnie na tym urządzeniu; synchronizację włączysz w Więcej → Synchronizacja.
           </p>
         </div>
       </div>
